@@ -3,68 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>张潇月 - 作品集</title>
+<title>张潇月 · Portfolio</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #f8f9fa;
-    color: #2c3e50;
+    background: linear-gradient(180deg, #fdf2f7 0%, #f8f4f0 30%, #f0f4f8 70%, #f5f0f8 100%);
+    background-attachment: fixed;
+    color: #3a3a4a;
     line-height: 1.7;
+    min-height: 100vh;
   }
-  .container { max-width: 800px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  /* floating decorations */
+  .deco {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    filter: blur(60px);
+  }
+  .deco-1 { width: 300px; height: 300px; background: #ffd4d4; top: -80px; right: -60px; }
+  .deco-2 { width: 250px; height: 250px; background: #d4e4ff; bottom: 10%; left: -80px; }
+  .deco-3 { width: 200px; height: 200px; background: #f0e0d0; top: 50%; right: -50px; }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; position: relative; z-index: 1; }
 
   /* header */
-  .header { margin-bottom: 48px; }
-  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
-  .header p { color: #5a6c7d; margin-top: 8px; font-size: 15px; }
-  .header .links { margin-top: 12px; }
-  .header .links a {
-    color: #2563eb; text-decoration: none; font-size: 14px; margin-right: 24px;
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    padding: 40px 20px;
   }
-  .header .links a:hover { text-decoration: underline; }
+  .header .avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f5c6d0, #e8d5f0, #c8daf0);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 4px 20px rgba(200,180,210,0.3);
+  }
+  .header h1 {
+    font-size: 26px; font-weight: 600; letter-spacing: 2px;
+    background: linear-gradient(135deg, #b8869e, #7b8cba);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #8a8a9a; margin-top: 8px; font-size: 14px; letter-spacing: 1px; }
+  .header .links { margin-top: 16px; }
+  .header .links a {
+    display: inline-block;
+    color: #7b8cba; text-decoration: none; font-size: 13px;
+    margin: 0 12px; padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+  .header .links a:hover { background: rgba(200,180,220,0.25); }
 
   /* card */
   .card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 28px 32px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    border: 1px solid #e8ecf0;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(200,190,210,0.25);
+    box-shadow: 0 2px 16px rgba(160,140,170,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
   }
-  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-  .card-header h2 { font-size: 18px; font-weight: 600; }
-  .card-header .date { font-size: 13px; color: #8c9baa; white-space: nowrap; margin-left: 16px; }
-  .card-subtitle { font-size: 13px; color: #5a6c7d; margin-bottom: 16px; }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(160,140,170,0.12);
+  }
+  /* soft top accent strip */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 20px 20px 0 0;
+  }
+  .card:nth-child(2)::before { background: linear-gradient(90deg, #e8b4c4, #c8c0e8); }
+  .card:nth-child(3)::before { background: linear-gradient(90deg, #f0c8b0, #e8c4a8); }
+  .card:nth-child(4)::before { background: linear-gradient(90deg, #b4cce8, #c0d4e8); }
+  .card:nth-child(5)::before { background: linear-gradient(90deg, #e0c0d8, #d0c8e4); }
 
-  .card-section { margin-bottom: 14px; }
-  .card-section .label { font-size: 12px; color: #8c9baa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-  .card-section .content { font-size: 14px; color: #2c3e50; }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .card-header h2 { font-size: 17px; font-weight: 600; color: #3a3a4a; letter-spacing: 0.5px; }
+  .card-header .date {
+    font-size: 12px; color: #a0a0b4; white-space: nowrap; margin-left: 16px;
+    padding: 2px 10px; border-radius: 12px; background: rgba(200,190,210,0.15);
+  }
+  .card-subtitle { font-size: 12px; color: #8888a0; margin-bottom: 18px; letter-spacing: 1px; }
 
-  .card-metrics { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
-  .metric { font-size: 13px; }
-  .metric strong { font-size: 16px; color: #1a1a2e; }
+  .card-section { margin-bottom: 12px; }
+  .card-section .label {
+    font-size: 11px; color: #a0a0b8; letter-spacing: 2px; margin-bottom: 4px; font-weight: 500;
+  }
+  .card-section .content { font-size: 13.5px; color: #4a4a58; }
 
-  .card-link { margin-top: 16px; }
-  .card-link a { font-size: 13px; color: #2563eb; text-decoration: none; }
-  .card-link a:hover { text-decoration: underline; }
+  .card-metrics {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .metric {
+    font-size: 12px; color: #7a7a90;
+    background: rgba(210,200,220,0.15);
+    padding: 6px 14px; border-radius: 20px;
+  }
+  .metric strong { font-size: 15px; color: #4a4a60; margin-right: 4px; }
+
+  .card-link { margin-top: 18px; }
+  .card-link a {
+    font-size: 13px; color: #8b7aa8; text-decoration: none;
+    padding: 5px 14px; border-radius: 16px;
+    background: rgba(190,180,210,0.15);
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .card-link a:hover { background: rgba(190,180,210,0.28); }
+  .card-link .sep { margin: 0 6px; color: #ccc; font-size: 12px; }
+
+  /* footer */
+  .footer {
+    text-align: center; margin-top: 40px;
+    font-size: 12px; color: #b0b0c0; letter-spacing: 1px;
+  }
 
   @media (max-width: 600px) {
-    .container { padding: 24px 16px 60px; }
-    .card { padding: 20px; }
+    .container { padding: 32px 14px 60px; }
+    .card { padding: 22px 18px; border-radius: 16px; }
     .card-header { flex-direction: column; }
-    .card-header .date { margin-left: 0; margin-top: 4px; }
+    .card-header .date { margin-left: 0; margin-top: 6px; }
+    .header { padding: 28px 12px; }
+    .deco-1 { width: 180px; height: 180px; }
+    .deco-2 { width: 150px; height: 150px; }
   }
 </style>
 </head>
 <body>
 
+<div class="deco deco-1"></div>
+<div class="deco deco-2"></div>
+<div class="deco deco-3"></div>
+
 <div class="container">
 
   <div class="header">
+    <div class="avatar">🧸</div>
     <h1>张潇月</h1>
-    <p>复旦大学 气象学硕士 · AI 产品经理方向 · 独立完成 0-1 产品开发与上线</p>
+    <p>复旦大学 · 气象学硕士 · AI 产品方向</p>
     <div class="links">
       <a href="https://github.com/zhangxiaoyue-ui">GitHub</a>
       <a href="mailto:15380796283@163.com">邮箱</a>
@@ -74,23 +169,18 @@
   <!-- ResearchFlow -->
   <div class="card">
     <div class="card-header">
-      <h2>ResearchFlow · AI 研究方案生成工具</h2>
+      <h2>ResearchFlow · AI 研究方案生成</h2>
       <span class="date">2026.06</span>
     </div>
-    <div class="card-subtitle">产品经理 · 独立开发</div>
+    <div class="card-subtitle">产品经理 · 独立开发 · 8 Agent 流水线</div>
     <div class="card-section">
-      <div class="label">做了什么</div>
-      <div class="content">8 阶段 Agent 流水线：输入研究问题，自动产出包含文献综述、矛盾分析、实验设计和可执行代码的研究方案。两个差异点：①对比多篇论文找出结论冲突并给出验证建议；②将实验方案转为可运行的 Python 代码。</div>
+      <div class="content">输入研究问题，自动完成文献检索与对比、矛盾发现、实验设计，并生成可运行代码。核心创新：对比多篇论文发现结论冲突并给出验证建议，将实验方案转为可直接运行的 Python 代码。</div>
     </div>
     <div class="card-metrics">
-      <div class="metric"><strong>8</strong> Agent 流水线</div>
-      <div class="metric"><strong>3-4</strong> 矛盾检出/次</div>
-      <div class="metric"><strong>1.9 万</strong> 字报告</div>
-      <div class="metric"><strong>0</strong> 待补充空段</div>
-    </div>
-    <div class="card-section" style="margin-top:14px;">
-      <div class="label">关键决策</div>
-      <div class="content">输入端数据质量决定输出质量——演示论文观点互补时矛盾检出为 0，重写为对立主张后检出 3-4 个。翻译放在管线早期（知识提取前）比最后翻译报告更自然。</div>
+      <span class="metric"><strong>8</strong> 阶段</span>
+      <span class="metric"><strong>3-4</strong> 矛盾/次</span>
+      <span class="metric"><strong>1.9 万</strong> 字报告</span>
+      <span class="metric"><strong>6</strong> 领域适配</span>
     </div>
     <div class="card-link"><a href="https://github.com/zhangxiaoyue-ui/researchflow">GitHub →</a></div>
   </div>
@@ -101,24 +191,19 @@
       <h2>出行助手 · AI 旅行路线规划</h2>
       <span class="date">2026.03</span>
     </div>
-    <div class="card-subtitle">产品经理 · 独立开发</div>
+    <div class="card-subtitle">产品经理 · 独立开发 · 四阶段 Pipeline</div>
     <div class="card-section">
-      <div class="label">做了什么</div>
-      <div class="content">输入小红书探店链接，自动提取地点、地理编码、生成最优路线。四阶段 Pipeline（抓取→提取→定位→路线规划），每阶段独立容错。支持 6 个内容平台，SSE 流式加载首个地点 1 秒出现。</div>
+      <div class="content">输入小红书探店链接，自动提取地点并生成最优出行路线。支持 6 个内容平台，SSE 流式加载，首个地点 1 秒呈现。加入分店候选列表让用户确认，将 AI 不确定性转化为用户可控选择。</div>
     </div>
     <div class="card-metrics">
-      <div class="metric"><strong>98.5%</strong> F1 得分</div>
-      <div class="metric"><strong>100%</strong> 召回率</div>
-      <div class="metric"><strong>90%</strong> 地理编码准确率</div>
-      <div class="metric"><strong>0.005 元</strong> 单次成本</div>
-    </div>
-    <div class="card-section" style="margin-top:14px;">
-      <div class="label">关键决策</div>
-      <div class="content">PMF 验证阶段选择性价比优先：DeepSeek V4 vs GPT-4o，F1 仅差 2pp 但成本差 30 倍。流式加载将感知等待从 8s 降至约 3s。</div>
+      <span class="metric"><strong>98.5%</strong> F1</span>
+      <span class="metric"><strong>100%</strong> 召回</span>
+      <span class="metric"><strong>90%</strong> 地理编码</span>
+      <span class="metric"><strong>0.005 元</strong> /次</span>
     </div>
     <div class="card-link">
       <a href="https://github.com/zhangxiaoyue-ui/travel-assistant">GitHub →</a>
-      <span style="margin:0 8px;color:#ccc;">|</span>
+      <span class="sep">·</span>
       <a href="https://travel-assistant.serveousercontent.com">在线体验 →</a>
     </div>
   </div>
@@ -129,20 +214,15 @@
       <h2>ClimatePilot · AI 天气行动助手</h2>
       <span class="date">2026.04</span>
     </div>
-    <div class="card-subtitle">产品经理 · 独立开发</div>
+    <div class="card-subtitle">产品经理 · 独立开发 · 5 Agent 流水线</div>
     <div class="card-section">
-      <div class="label">做了什么</div>
-      <div class="content">输入位置和日期，输出穿什么、带不带伞、出行建议。5 Agent 流水线（天气→风险→偏好→穿搭→校验），所有 Agent 有规则引擎降级保证全天候可用。自建 20 个测试用例 + 4 维评分体系。</div>
+      <div class="content">输入位置，告诉用户今天穿什么、带不带伞、出行注意事项。将复杂推理拆为 5 个独立 Agent，每个 Agent 有规则引擎降级。自建 20 个测试用例和 4 维评分体系，穿搭和风险 Agent 通过 Prompt 注入分别提升 25% 和 26%。</div>
     </div>
     <div class="card-metrics">
-      <div class="metric"><strong>91.2</strong> Smoke 均分</div>
-      <div class="metric"><strong>+25%</strong> 穿搭评分提升</div>
-      <div class="metric"><strong>+26%</strong> 风险评分提升</div>
-      <div class="metric"><strong>100%</strong> 降级可用</div>
-    </div>
-    <div class="card-section" style="margin-top:14px;">
-      <div class="label">关键决策</div>
-      <div class="content">单 Agent 直接生成得分仅 68，拆为 5 Agent 后提升 15+ 分——验证了复杂推理任务拆分为独立可评测模块的方法论。代价是延迟增加约 1s，选择准确性优先。</div>
+      <span class="metric"><strong>91.2</strong> Smoke 均分</span>
+      <span class="metric"><strong>+25%</strong> 穿搭</span>
+      <span class="metric"><strong>+26%</strong> 风险</span>
+      <span class="metric"><strong>100%</strong> 降级可用</span>
     </div>
     <div class="card-link"><a href="https://github.com/zhangxiaoyue-ui/climate-pilot">GitHub →</a></div>
   </div>
@@ -153,17 +233,17 @@
       <h2>MoodTune AI · 情绪音乐推荐</h2>
       <span class="date">2026.05</span>
     </div>
-    <div class="card-subtitle">产品经理 · 独立开发</div>
+    <div class="card-subtitle">产品经理 · 独立开发 · 内容型 AI 产品</div>
     <div class="card-section">
-      <div class="label">做了什么</div>
-      <div class="content">输入心情→AI 推荐 3 首歌→一键跳转网易云收听。单曲级反馈（赞/踩），点踩歌曲作为负面示例注入下轮 Prompt，利用 LLM 从拒绝中学习口味边界。心情日记→趋势看板→AI 洞察形成长期产品闭环。</div>
+      <div class="content">输入心情 → AI 推荐 3 首歌 → 跳转网易云收听。设计了单曲级反馈机制（赞/踩），点踩歌曲作为负面示例注入下轮 Prompt，让 LLM 从拒绝中学习口味边界。心情日记 → 趋势看板 → AI 洞察形成长期产品闭环。</div>
     </div>
     <div class="card-section" style="margin-top:14px;">
-      <div class="label">关键决策</div>
-      <div class="content">选 Streamlit 而非 Next.js——情绪推荐核心在 Prompt 调优，Python 原生数据管道迭代效率更高，MVP 阶段牺牲 UI 自由度换 AI 质量。验证了 LLM 在不同反馈场景下需要不同反馈利用策略。</div>
+      <div class="content">选 Streamlit 而非 Next.js——情绪推荐核心在 Prompt 调优，Python 原生数据管道迭代更快，MVP 阶段用 UI 自由度换 AI 质量。</div>
     </div>
     <div class="card-link"><a href="https://github.com/zhangxiaoyue-ui/moodtune-ai">GitHub →</a></div>
   </div>
+
+  <div class="footer">made with care ⋆˚✿˖°</div>
 
 </div>
 </body>
